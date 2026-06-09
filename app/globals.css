@@ -1,0 +1,80 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: #fff5f6;
+}
+
+body {
+  margin: 0;
+  color: #17171f;
+  background:
+    linear-gradient(180deg, rgba(255, 36, 66, 0.08), rgba(255, 255, 255, 0) 24rem),
+    #fff7f8;
+  font-family: Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  transition: transform 160ms ease, background-color 160ms ease, border-color 160ms ease;
+}
+
+button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: 8px;
+  background: #f1b8c0;
+}
+
+@layer components {
+  .panel {
+    @apply border border-coral/10 bg-white shadow-panel;
+    border-radius: 8px;
+  }
+
+  .field {
+    @apply w-full border border-black/10 bg-white px-3 py-2.5 text-sm text-ink outline-none transition focus:border-coral focus:ring-2 focus:ring-coral/15;
+    border-radius: 6px;
+  }
+
+  .label {
+    @apply mb-1.5 block text-xs font-semibold text-graphite;
+  }
+
+  .primary-button {
+    @apply inline-flex h-10 items-center justify-center gap-2 bg-coral px-4 text-sm font-semibold text-white hover:bg-red-600 disabled:cursor-not-allowed disabled:opacity-50;
+    border-radius: 6px;
+  }
+
+  .secondary-button {
+    @apply inline-flex h-10 items-center justify-center gap-2 border border-black/10 bg-white px-4 text-sm font-semibold text-ink hover:bg-mist;
+    border-radius: 6px;
+  }
+
+  .icon-button {
+    @apply inline-flex h-9 w-9 items-center justify-center border border-black/10 bg-white text-graphite hover:bg-mist;
+    border-radius: 6px;
+  }
+}
